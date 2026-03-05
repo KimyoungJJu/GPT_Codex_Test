@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>건설현장 안전점검 체크리스트</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --line: #dbe3ef;
+      --primary: #1d4ed8;
+      --primary-soft: #dbeafe;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --ok: #166534;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+      color: var(--text);
+      background: linear-gradient(160deg, #eff6ff 0%, var(--bg) 50%, #eef2ff 100%);
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      overflow: hidden;
+    }
+
+    header {
+      padding: 20px;
+      background: #f8fbff;
+      border-bottom: 1px solid var(--line);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .subtitle {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(180px, 1fr));
+      gap: 12px;
+      padding: 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    input[type="date"],
+    input[type="text"],
+    textarea {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+      background: #fff;
+      color: #0f172a;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
+    }
+
+    .section {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-title {
+      margin: 0 0 10px;
+      font-size: 1.08rem;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title span {
+      display: inline-flex;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      align-items: center;
+      justify-content: center;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .check-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .check-table th,
+    .check-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+    }
+
+    .check-table thead th {
+      background: #f8fafc;
+      color: #334155;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .check-table td:nth-child(n+2),
+    .check-table th:nth-child(n+2) {
+      text-align: center;
+      width: 92px;
+    }
+
+    .check-table tr:last-child td { border-bottom: none; }
+
+    .status-bad {
+      background: var(--danger-soft);
+      color: var(--danger);
+      font-weight: 600;
+    }
+
+    .status-good {
+      background: #f0fdf4;
+      color: var(--ok);
+    }
+
+    .memo-wrap {
+      padding: 20px;
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      padding: 0 20px 20px;
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .print-btn {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .reset-btn {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .legend {
+      padding: 0 20px 16px;
+      color: #475569;
+      font-size: 0.86rem;
+    }
+
+    @media (max-width: 820px) {
+      body { padding: 10px; }
+      .meta-grid { grid-template-columns: 1fr; }
+      .check-table { font-size: 0.9rem; }
+      .check-table td,
+      .check-table th { padding: 9px 8px; }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+
+      .container {
+        box-shadow: none;
+        border: none;
+      }
+
+      .actions,
+      .legend {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>건설현장 안전점검 체크리스트</h1>
+      <p class="subtitle">양호 / 불량 / 해당없음을 선택하고, 불량 항목은 자동으로 빨간색으로 표시됩니다.</p>
+    </header>
+
+    <form id="inspectionForm">
+      <section class="meta-grid">
+        <div class="field">
+          <label for="inspectionDate">점검일자</label>
+          <input type="date" id="inspectionDate" name="inspectionDate" required />
+        </div>
+        <div class="field">
+          <label for="siteName">현장명</label>
+          <input type="text" id="siteName" name="siteName" placeholder="예: OO아파트 신축공사" required />
+        </div>
+        <div class="field">
+          <label for="inspector">점검자 이름</label>
+          <input type="text" id="inspector" name="inspector" placeholder="예: 홍길동" required />
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title"><span>1</span>추락 방지</h2>
+        <table class="check-table">
+          <thead><tr><th>점검 항목</th><th>양호</th><th>불량</th><th>해당없음</th></tr></thead>
+          <tbody>
+            <tr><td>안전난간 설치 여부</td><td><input type="radio" name="fall_1" value="양호" /></td><td><input type="radio" name="fall_1" value="불량" /></td><td><input type="radio" name="fall_1" value="해당없음" /></td></tr>
+            <tr><td>개구부 덮개 설치 여부</td><td><input type="radio" name="fall_2" value="양호" /></td><td><input type="radio" name="fall_2" value="불량" /></td><td><input type="radio" name="fall_2" value="해당없음" /></td></tr>
+            <tr><td>안전벨트 착용 여부</td><td><input type="radio" name="fall_3" value="양호" /></td><td><input type="radio" name="fall_3" value="불량" /></td><td><input type="radio" name="fall_3" value="해당없음" /></td></tr>
+            <tr><td>작업발판 설치 상태</td><td><input type="radio" name="fall_4" value="양호" /></td><td><input type="radio" name="fall_4" value="불량" /></td><td><input type="radio" name="fall_4" value="해당없음" /></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title"><span>2</span>화재/폭발 방지</h2>
+        <table class="check-table">
+          <thead><tr><th>점검 항목</th><th>양호</th><th>불량</th><th>해당없음</th></tr></thead>
+          <tbody>
+            <tr><td>소화기 비치 여부</td><td><input type="radio" name="fire_1" value="양호" /></td><td><input type="radio" name="fire_1" value="불량" /></td><td><input type="radio" name="fire_1" value="해당없음" /></td></tr>
+            <tr><td>인화성 물질 관리 상태</td><td><input type="radio" name="fire_2" value="양호" /></td><td><input type="radio" name="fire_2" value="불량" /></td><td><input type="radio" name="fire_2" value="해당없음" /></td></tr>
+            <tr><td>용접 작업 시 안전조치</td><td><input type="radio" name="fire_3" value="양호" /></td><td><input type="radio" name="fire_3" value="불량" /></td><td><input type="radio" name="fire_3" value="해당없음" /></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title"><span>3</span>장비/중장비 안전</h2>
+        <table class="check-table">
+          <thead><tr><th>점검 항목</th><th>양호</th><th>불량</th><th>해당없음</th></tr></thead>
+          <tbody>
+            <tr><td>크레인 안전장치 작동 여부</td><td><input type="radio" name="equip_1" value="양호" /></td><td><input type="radio" name="equip_1" value="불량" /></td><td><input type="radio" name="equip_1" value="해당없음" /></td></tr>
+            <tr><td>굴착기 후방 경보장치 작동 여부</td><td><input type="radio" name="equip_2" value="양호" /></td><td><input type="radio" name="equip_2" value="불량" /></td><td><input type="radio" name="equip_2" value="해당없음" /></td></tr>
+            <tr><td>장비 운전원 자격증 보유 여부</td><td><input type="radio" name="equip_3" value="양호" /></td><td><input type="radio" name="equip_3" value="불량" /></td><td><input type="radio" name="equip_3" value="해당없음" /></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title"><span>4</span>전기 안전</h2>
+        <table class="check-table">
+          <thead><tr><th>점검 항목</th><th>양호</th><th>불량</th><th>해당없음</th></tr></thead>
+          <tbody>
+            <tr><td>임시 전기 배선 상태</td><td><input type="radio" name="elect_1" value="양호" /></td><td><input type="radio" name="elect_1" value="불량" /></td><td><input type="radio" name="elect_1" value="해당없음" /></td></tr>
+            <tr><td>누전차단기 설치 여부</td><td><input type="radio" name="elect_2" value="양호" /></td><td><input type="radio" name="elect_2" value="불량" /></td><td><input type="radio" name="elect_2" value="해당없음" /></td></tr>
+            <tr><td>전선 피복 손상 여부</td><td><input type="radio" name="elect_3" value="양호" /></td><td><input type="radio" name="elect_3" value="불량" /></td><td><input type="radio" name="elect_3" value="해당없음" /></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title"><span>5</span>개인보호구</h2>
+        <table class="check-table">
+          <thead><tr><th>점검 항목</th><th>양호</th><th>불량</th><th>해당없음</th></tr></thead>
+          <tbody>
+            <tr><td>안전모 착용 여부</td><td><input type="radio" name="ppe_1" value="양호" /></td><td><input type="radio" name="ppe_1" value="불량" /></td><td><input type="radio" name="ppe_1" value="해당없음" /></td></tr>
+            <tr><td>안전화 착용 여부</td><td><input type="radio" name="ppe_2" value="양호" /></td><td><input type="radio" name="ppe_2" value="불량" /></td><td><input type="radio" name="ppe_2" value="해당없음" /></td></tr>
+            <tr><td>방진마스크 착용 여부</td><td><input type="radio" name="ppe_3" value="양호" /></td><td><input type="radio" name="ppe_3" value="불량" /></td><td><input type="radio" name="ppe_3" value="해당없음" /></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="memo-wrap">
+        <div class="field">
+          <label for="memo">특이사항 메모</label>
+          <textarea id="memo" name="memo" placeholder="현장 특이사항, 즉시 조치 필요사항 등을 입력하세요."></textarea>
+        </div>
+      </section>
+
+      <p class="legend">※ 인쇄 버튼을 누르면 브라우저 인쇄 창에서 PDF 저장 또는 프린트를 선택할 수 있습니다.</p>
+      <div class="actions">
+        <button type="reset" class="reset-btn">입력 초기화</button>
+        <button type="button" class="print-btn" id="printBtn">점검 완료 후 인쇄/PDF 저장</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById('inspectionForm');
+    const printBtn = document.getElementById('printBtn');
+
+    form.addEventListener('change', (event) => {
+      if (event.target.type !== 'radio') return;
+      const row = event.target.closest('tr');
+      const selected = row.querySelector('input[type="radio"]:checked');
+
+      row.classList.remove('status-bad', 'status-good');
+
+      if (!selected) return;
+      if (selected.value === '불량') {
+        row.classList.add('status-bad');
+      } else if (selected.value === '양호') {
+        row.classList.add('status-good');
+      }
+    });
+
+    form.addEventListener('reset', () => {
+      requestAnimationFrame(() => {
+        form.querySelectorAll('tr').forEach((row) => row.classList.remove('status-bad', 'status-good'));
+      });
+    });
+
+    printBtn.addEventListener('click', () => {
+      if (!form.reportValidity()) {
+        return;
+      }
+      window.print();
+    });
+  </script>
+</body>
+</html>
